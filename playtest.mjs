@@ -67,12 +67,12 @@ await page.waitForTimeout(200);
 check('day 2 after N', (await state(`window.__game.day`)) === 2);
 check('lettuce grew in-season (age 2)', (await state(`window.__game.plots[1].crop.age`)) === 2);
 
-// 7. Pause / resume.
+// 7. Pause / resume (600 ms waits: headless swiftshader frames can be slow).
 await page.keyboard.press('KeyP');
-await page.waitForTimeout(150);
+await page.waitForTimeout(600);
 check('paused', (await state(`window.__game.phase`)) === 'paused');
 await page.keyboard.press('KeyP');
-await page.waitForTimeout(150);
+await page.waitForTimeout(600);
 check('resumed', (await state(`window.__game.phase`)) === 'play');
 
 // 8. Buy a seed by clicking the selected seed slot twice.
