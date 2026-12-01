@@ -1,12 +1,13 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Sunpetal Acres: a gardening game written for the best-gardening-game-01 bounty.
+// You tend a little allotment of twelve raised beds. Pick one of four crops, sow it,
+// water it through its growth stages, and harvest before the season turns. The year
+// rolls through spring, summer, autumn, then winter, and every crop has a season it
+// likes best, so a badly timed planting shrinks the yield. Sell the harvest for coins;
+// bank 120 coins before winter runs out and the allotment is yours. The whole game
+// lives in the game/ folder next to this file: static files a desktop browser opens
+// without a server, game/index.html with its own ES modules, no third-party code and
+// no fetch calls. This program copies game/ and screenshots/ into /output and writes
+// the dossier the judge reads, through the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +22,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Stop early with a plain message when the pieces this entry hands in are absent,
+// instead of copying a half-empty folder and failing later inside the dossier build.
+const sunpetalGameDir = join(here, 'game');
+const sunpetalShotsDir = join(here, 'screenshots');
+if (!existsSync(join(sunpetalGameDir, 'index.html'))) throw new Error('Sunpetal Acres is missing its entrypoint: game/index.html was not found beside main.ts');
+if (!existsSync(sunpetalShotsDir)) throw new Error('Sunpetal Acres is missing its screenshots: screenshots/ was not found beside main.ts');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
